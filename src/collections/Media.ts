@@ -14,7 +14,7 @@ export const Media: CollectionConfig = {
   upload: {
     // PNG / JPG uploads are stored as WebP (SVG, video and PDF are left as they are).
     // Near-lossless: this is the master the Next optimizer re-encodes for delivery, so losses here would compound.
-    formatOptions: { format: 'webp', options: { quality: 95 } },
+    formatOptions: { format: 'webp', options: { quality: 95, smartSubsample: true } },
   },
   hooks: {
     afterChange: [

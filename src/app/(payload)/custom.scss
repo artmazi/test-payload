@@ -28,6 +28,59 @@
   max-width: none !important;
 }
 
+/* Top bar and document toolbar: small buttons and locale pickers match the size of Save and the dots menu */
+.app-header,
+.doc-controls__controls-wrapper {
+  .btn--size-small,
+  .localizer-button,
+  .pve-locale-switcher {
+    box-sizing: border-box;
+    height: calc(var(--base) * 1.6);
+    padding: 0 calc(var(--base) * 0.6);
+    font: inherit;
+    line-height: calc(var(--base) * 1.1);
+    white-space: nowrap;
+  }
+  a.btn--size-small {
+    display: inline-flex;
+    align-items: center;
+  }
+  .btn--style-secondary:not(.btn--disabled) {
+    --btn-border: 1px solid var(--theme-elevation-200);
+  }
+  .pve-locale-switcher,
+  .live-preview-toggler,
+  .doc-controls__dots {
+    border-color: var(--theme-elevation-200);
+    border-radius: var(--style-radius-s);
+  }
+  .localizer-button {
+    padding-inline-end: calc(var(--base) * 0.3);
+    background: transparent;
+    border: 1px solid var(--theme-elevation-200);
+    &:hover {
+      border-color: var(--theme-elevation-400);
+    }
+  }
+  /* Own chevron: the browser's arrow ignores the padding. Mid grey reads on both themes */
+  .pve-locale-switcher {
+    appearance: none;
+    padding-inline-end: calc(var(--base) * 1.5);
+    cursor: pointer;
+    color: var(--theme-text);
+    background: transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>") right calc(var(--base) * 0.5) center / 12px no-repeat;
+    &:hover {
+      border-color: var(--theme-elevation-400);
+    }
+    option {
+      background: var(--theme-elevation-0);
+    }
+  }
+  .pve-toolbar-items {
+    gap: calc(var(--base) / 2);
+  }
+}
+
 /* ---------- Dashboard & nav icons ---------- */
 /* Lucide icons (ISC) used as CSS masks, so each glyph takes its collection colour in light and dark mode */
 $i3d-icons: (
@@ -532,4 +585,150 @@ body.i3d-media-grid .collection-list__tables {
 .i3d-block-header--hidden .blocks-field__block-pill {
   opacity: 0.5;
   text-decoration: line-through;
+}
+
+/* "Duplicate Selected Locales": offer only the other locales. Payload has no option for this, so read the current one from
+   the top bar or the visual editor's picker. "Select all" goes too, as it would still tick the hidden locale.
+   Keep the list in sync with `localization.locales` in payload.config.ts */
+.select-locales-drawer__item:has(#select-locale-all) {
+  display: none;
+}
+@each $code in ('en', 'de', 'fr', 'it') {
+  body:has(.localizer-button[data-locale='#{$code}'], .pve-locale-switcher option[value='#{$code}']:checked)
+    .select-locales-drawer__item:has(#select-locale-#{$code}) {
+    display: none;
+  }
+}
+
+/* ---------- Pages list (PageListCells) ---------- */
+.collection-list--pages {
+  .table {
+    border: 1px solid var(--theme-border-color);
+    border-radius: 12px;
+    table {
+      border-collapse: collapse;
+    }
+    th,
+    td {
+      vertical-align: middle;
+    }
+    thead {
+      background: var(--theme-elevation-50);
+    }
+    tbody tr {
+      background: none;
+      border-top: 1px solid var(--theme-border-color);
+      transition: background 0.15s;
+      &:hover {
+        background: var(--theme-elevation-50);
+      }
+    }
+  }
+  /* Every group is its own table: fixed widths keep their columns lined up */
+  .table-wrap--group-by table {
+    table-layout: fixed;
+    min-width: 900px;
+    #heading-_select {
+      width: 60px;
+    }
+    #heading-title {
+      width: 32%;
+    }
+  }
+  .group-by-header {
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .group-by-header__heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* PageGroupIcons sets the icon and `content`, so only category headings get one */
+    &::before {
+      width: 22px;
+      height: 22px;
+      background: #10a37f;
+      mask: var(--i3d-icon) center / contain no-repeat;
+      -webkit-mask: var(--i3d-icon) center / contain no-repeat;
+    }
+  }
+}
+.i3d-page-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  a,
+  button {
+    font-weight: 600;
+  }
+}
+.i3d-page-title__path {
+  font-size: 12px;
+  color: var(--theme-elevation-500);
+  overflow-wrap: anywhere;
+}
+.i3d-page-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.i3d-page-cat--none {
+  color: var(--theme-elevation-500);
+}
+.i3d-page-cat__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: #10a37f;
+  background: color-mix(in srgb, #10a37f 14%, transparent);
+}
+.i3d-page-locales {
+  display: inline-flex;
+  gap: 4px;
+}
+.i3d-page-locale {
+  min-width: 30px;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--theme-elevation-800);
+  background: var(--theme-elevation-150);
+}
+.i3d-page-locale--missing {
+  color: var(--theme-error-500);
+  background: transparent;
+  border: 1px dashed var(--theme-error-500);
+}
+.i3d-page-status {
+  --i3d-c: var(--theme-warning-500);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--theme-text);
+  background: color-mix(in srgb, var(--i3d-c) 18%, transparent);
+  &::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--i3d-c);
+  }
+}
+.i3d-page-status--published {
+  --i3d-c: #10a37f;
 }

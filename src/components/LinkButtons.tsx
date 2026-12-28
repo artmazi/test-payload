@@ -25,8 +25,9 @@ const LinkButtons = ({ buttons, path, secondaryClassName }: { buttons?: any[]; p
 						key={b.id ?? i}
 						href={href}
 						{...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+						// Same padding for both styles, so they match even when they wrap onto separate rows
 						// Links don't centre their text like <button>s, and the row stretches them to equal height
-						className={clsx('inline-flex items-center justify-center text-center w-fit hover:opacity-90 transition-all', btnStyles[b.style || 'primary'], b.style === 'secondary' && secondaryClassName)}>
+						className={clsx('inline-flex items-center justify-center text-center w-fit transition-all min-[480px]:!py-4 md:!px-8', btnStyles[b.style || 'primary'], b.style === 'secondary' && secondaryClassName)}>
 						<span {...payloadEditable(`${path}.${i}.title`)}>{b.title || b.page?.title}</span>
 					</Link>
 				);

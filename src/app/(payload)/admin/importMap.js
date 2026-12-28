@@ -30,6 +30,11 @@ import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { default as default_5a3d2115d55f809a70c16d8a417e15a0 } from '../../../../src/components/admin/ArrayRowLabel'
 import { default as default_1457d857a518b60774bea2c4530f6128 } from '../../../../src/components/admin/ProductPairRowLabel'
+import { PageTitleCell as PageTitleCell_7bfb94edd5f73966f392c7a3313020a0 } from '../../../../src/components/admin/PageListCells'
+import { PageCategoryCell as PageCategoryCell_7bfb94edd5f73966f392c7a3313020a0 } from '../../../../src/components/admin/PageListCells'
+import { PageStatusCell as PageStatusCell_7bfb94edd5f73966f392c7a3313020a0 } from '../../../../src/components/admin/PageListCells'
+import { PageLocalesCell as PageLocalesCell_7bfb94edd5f73966f392c7a3313020a0 } from '../../../../src/components/admin/PageListCells'
+import { PageGroupIcons as PageGroupIcons_7bfb94edd5f73966f392c7a3313020a0 } from '../../../../src/components/admin/PageListCells'
 import { VisualEditorController as VisualEditorController_3a8e3d5bdeeaec64e402b668680114ed } from 'payload-inline-visual-editor/client'
 import { default as default_0bae2c907cff37f79e7cbc8b89c3bf29 } from '../../../../src/components/admin/ViewSiteLink'
 import { default as default_18e7bed5504c5e8732e1bb54d3353c44 } from '../../../../src/components/admin/DashboardBanner'
@@ -71,6 +76,11 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "/src/components/admin/ArrayRowLabel#default": default_5a3d2115d55f809a70c16d8a417e15a0,
   "/src/components/admin/ProductPairRowLabel#default": default_1457d857a518b60774bea2c4530f6128,
+  "/src/components/admin/PageListCells#PageTitleCell": PageTitleCell_7bfb94edd5f73966f392c7a3313020a0,
+  "/src/components/admin/PageListCells#PageCategoryCell": PageCategoryCell_7bfb94edd5f73966f392c7a3313020a0,
+  "/src/components/admin/PageListCells#PageStatusCell": PageStatusCell_7bfb94edd5f73966f392c7a3313020a0,
+  "/src/components/admin/PageListCells#PageLocalesCell": PageLocalesCell_7bfb94edd5f73966f392c7a3313020a0,
+  "/src/components/admin/PageListCells#PageGroupIcons": PageGroupIcons_7bfb94edd5f73966f392c7a3313020a0,
   "payload-inline-visual-editor/client#VisualEditorController": VisualEditorController_3a8e3d5bdeeaec64e402b668680114ed,
   "/src/components/admin/ViewSiteLink#default": default_0bae2c907cff37f79e7cbc8b89c3bf29,
   "/src/components/admin/DashboardBanner#default": default_18e7bed5504c5e8732e1bb54d3353c44,

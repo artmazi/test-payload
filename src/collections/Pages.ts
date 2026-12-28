@@ -1,4 +1,4 @@
-import type { CollectionConfig } from 'payload'
+import { APIError, type CollectionConfig, type PayloadHandler } from 'payload'
 import { revalidatePath } from 'next/cache'
 
 import { contentField } from '../fields/contentField'
@@ -12,6 +12,42 @@ const stripIds = (value: any): any =>
       ? Object.fromEntries(Object.entries(value).filter(([k]) => k !== 'id').map(([k, v]) => [k, stripIds(v)]))
       : value
 
+// Replaces Payload's /:id/duplicate. "Duplicate Selected Locales" sends `selectedLocales`: copy the current locale's content
+// into those locales of this same page. Without it ("Duplicate"), create a new page as usual.
+const duplicate: PayloadHandler = async (req) => {
+  const { payload, query, locale } = req
+  const target = { collection: 'pages', id: req.routeParams?.id as string, depth: 0, overrideAccess: false, req } as const
+  const selected = [query.selectedLocales ?? []].flat().filter((l) => l !== locale) as ('de' | 'en' | 'fr' | 'it')[]
+
+  if (!query.selectedLocales) {
+    const doc = await payload.duplicate(target)
+    return Response.json({ doc, message: req.t('general:successfullyDuplicated', { label: 'Page' }) })
+  }
+
+  const all = (await payload.findByID({ ...target, locale: 'all' })) as any
+  const from = locale as string
+  if (!selected.length) throw new APIError('Select at least one other locale.', 400)
+  if (!all.title?.[from] || !all.content?.[from]?.length) throw new APIError(`This page has no "${from}" content to copy.`, 400)
+  // Pages have no version history, so never overwrite a translation here
+  const taken = selected.filter((l) => all.content[l]?.length)
+  if (taken.length) throw new APIError(`Already has content: ${taken.join(', ')}. Use "Copy to locale" to overwrite it.`, 400)
+
+  let doc
+  for (const to of selected) {
+    const pick = (value: any) => value?.[to] || value?.[from]
+    doc = await payload.update({
+      ...target,
+      locale: to,
+      data: {
+        title: pick(all.title),
+        meta: { title: pick(all.meta?.title), description: pick(all.meta?.description) },
+        content: stripIds(all.content[from]),
+      },
+    })
+  }
+  return Response.json({ doc, message: `Content copied from ${from} to ${selected.join(', ')}.` })
+}
+
 export const Pages: CollectionConfig = {
   slug: 'pages',
   // The same slug may exist once per category
@@ -19,7 +55,8 @@ export const Pages: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     groupBy: true,
-    defaultColumns: ['title', 'category', 'slug', '_status'],
+    defaultColumns: ['title', 'category', 'locales', '_status', 'updatedAt'],
+    components: { beforeListTable: ['/src/components/admin/PageListCells#PageGroupIcons'] },
     livePreview: {
       url: async ({ data, locale, payload, req }) => {
         // Same origin as the admin by default (works on localhost, Vercel previews and production); PAYLOAD_URL overrides
@@ -37,6 +74,7 @@ export const Pages: CollectionConfig = {
       },
     },
   },
+  endpoints: [{ path: '/:id/duplicate', method: 'post', handler: duplicate }],
   access: {
     read: ({ req: { user } }) => {
       // Allow public access to published pages
@@ -99,11 +137,31 @@ export const Pages: CollectionConfig = {
       type: 'text',
       required: true,
       localized: true,
+      admin: { components: { Cell: '/src/components/admin/PageListCells#PageTitleCell' } },
+      hooks: {
+        beforeDuplicate: [
+          // Title is required in the admin's current locale, so untranslated ones borrow the default (or any) translation
+          ({ value, siblingData }) => value || siblingData.title?.de || Object.values(siblingData.title ?? {}).find(Boolean),
+        ],
+      },
     },
     {
       name: 'slug',
       type: 'text',
       required: true,
+      hooks: {
+        beforeDuplicate: [
+          // Payload only renames `unique` fields, not ones covered by the category + slug index above
+          async ({ value, req }) => {
+            if (!value) return value
+            let slug = `${value}-copy`
+            for (let n = 2; (await req.payload.count({ collection: 'pages', where: { slug: { equals: slug } }, req })).totalDocs; n++) {
+              slug = `${value}-copy-${n}`
+            }
+            return slug
+          },
+        ],
+      },
       admin: {
         position: 'sidebar',
       },
@@ -116,6 +174,7 @@ export const Pages: CollectionConfig = {
       admin: {
         position: 'sidebar',
         description: 'Leave empty for global pages shared by all categories.',
+        components: { Cell: '/src/components/admin/PageListCells#PageCategoryCell' },
       },
     },
     {
@@ -148,13 +207,17 @@ export const Pages: CollectionConfig = {
     {
       name: '_status',
       type: 'select',
+      label: 'Status',
       options: [
         { label: 'Draft', value: 'draft' },
         { label: 'Published', value: 'published' },
       ],
       defaultValue: 'draft',
+      // A copy of a published page must not go live by itself
+      hooks: { beforeDuplicate: [() => 'draft'] },
       admin: {
         position: 'sidebar',
+        components: { Cell: '/src/components/admin/PageListCells#PageStatusCell' },
       },
     },
     {
@@ -177,5 +240,12 @@ export const Pages: CollectionConfig = {
       },
     },
     contentField,
+    {
+      // List column only: which locales have content
+      name: 'locales',
+      type: 'ui',
+      label: 'Languages',
+      admin: { components: { Cell: '/src/components/admin/PageListCells#PageLocalesCell', Field: false } },
+    },
   ],
 }

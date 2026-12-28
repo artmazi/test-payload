@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { splitTitleField } from '../fields/splitTitleField'
 
 export const ProductListBlock: Block = {
   slug: 'productList',
@@ -12,17 +13,16 @@ export const ProductListBlock: Block = {
         description: 'If checked, this block will not be rendered on the frontend.',
       },
     },
-    {
-      name: 'title',
-      type: 'text',
-    },
+    splitTitleField,
     {
       name: 'items',
-      type: 'text',
+      type: 'array',
+      admin: { components: { RowLabel: '/src/components/admin/ArrayRowLabel' } },
+      fields: [
+        { name: 'name', type: 'text' },
+        { name: 'image', type: 'upload', relationTo: 'media', admin: { description: 'Optional. Items with a picture also appear in the carousel.' } },
+      ],
     },
-    {
-      name: 'video',
-      type: 'text',
-    },
+    { name: 'video', type: 'text', label: 'Video URL' },
   ],
 }

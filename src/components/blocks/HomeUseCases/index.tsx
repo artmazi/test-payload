@@ -54,13 +54,17 @@ const HomeUseCases = ({ data }: { data: any }) => {
 									className="flex min-h-[250px] cursor-pointer"
 									key={_i}
 									onClick={() => window.open(i.link, '_blank')}>
-									<div
-										className="flex flex-col relative rounded-md p-8 bg-no-repeat w-full bg-teal bg-cover [&:not(:hover)]:!bg-none"
-										style={{
-											...(i.background?.url ? { backgroundImage: bgImage(i.background.url, 828) } : {}),
-										}}>
-										<h2 className="md:text-h2 text-h3 text-sky font-black" {...payloadEditable(`content.${data.blockIndex}.items.${_i}.title`)}>{i.title}</h2>
-										<p className="font-medium text-white" {...payloadEditable(`content.${data.blockIndex}.items.${_i}.text`)}>{i.text}</p>
+									<div className="group flex flex-col relative overflow-hidden rounded-md p-8 w-full bg-teal">
+										{/* Own layer, because background-image itself cannot be animated */}
+										{i.background?.url && (
+											<div
+												aria-hidden
+												className="absolute inset-0 bg-no-repeat bg-cover opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 motion-reduce:transition-none"
+												style={{ backgroundImage: bgImage(i.background.url, 828) }}
+											/>
+										)}
+										<h2 className="relative md:text-h2 text-h3 text-sky font-black" {...payloadEditable(`content.${data.blockIndex}.items.${_i}.title`)}>{i.title}</h2>
+										<p className="relative font-medium text-white" {...payloadEditable(`content.${data.blockIndex}.items.${_i}.text`)}>{i.text}</p>
 									</div>
 								</div>
 							</SwiperSlide>

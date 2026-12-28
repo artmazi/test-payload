@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { splitTitleField } from '../fields/splitTitleField'
 
 export const ProductTextSliderBlock: Block = {
   slug: 'productTextSlider',
@@ -12,21 +13,27 @@ export const ProductTextSliderBlock: Block = {
         description: 'If checked, this block will not be rendered on the frontend.',
       },
     },
-    {
-      name: 'title',
-      type: 'text',
-    },
-    {
-      name: 'heroText',
-      type: 'textarea',
-    },
-    {
-      name: 'hero',
-      type: 'text',
-    },
+    splitTitleField,
     {
       name: 'background',
-      type: 'text',
+      type: 'select',
+      defaultValue: 'none',
+      options: [
+        { label: 'None', value: 'none' },
+        { label: 'Light gray band', value: 'gray' },
+      ],
+    },
+    { name: 'hero', type: 'upload', relationTo: 'media', label: 'Picture above the title' },
+    { name: 'heroText', type: 'textarea', label: 'Picture caption' },
+    {
+      name: 'items',
+      type: 'array',
+      labels: { singular: 'Slide', plural: 'Slides' },
+      admin: { components: { RowLabel: '/src/components/admin/ArrayRowLabel' } },
+      fields: [
+        { name: 'title', type: 'text' },
+        { name: 'content', type: 'textarea' },
+      ],
     },
   ],
 }

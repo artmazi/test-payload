@@ -34,6 +34,7 @@ export const HomeInfoBlock: Block = {
       type: 'text',
     },
     { name: 'oneColumn', type: 'checkbox', label: 'Product-page style (one column, narrower)', defaultValue: false },
+    { name: 'hideCheck', type: 'checkbox', label: 'Hide the check marks', defaultValue: false },
     {
       // One chip per checklist entry: type, press Enter; drag to reorder.
       // Its own key: `items` still holds the old rows in the database, and a list of strings there would fail to save.
@@ -41,6 +42,7 @@ export const HomeInfoBlock: Block = {
       type: 'text',
       label: 'Items',
       hasMany: true,
+      admin: { description: '**bold** and [link text](https://…) are supported.' },
       hooks: {
         afterRead: [
           // Blocks saved before kept array rows ({ text }, rich text or plain) in the hidden `items` below.

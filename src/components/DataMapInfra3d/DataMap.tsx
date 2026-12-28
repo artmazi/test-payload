@@ -4,6 +4,7 @@ import { View, Map as olmap } from 'ol';
 import TileLayer from 'ol/layer/Tile';
 import XYZ from 'ol/source/XYZ';
 import 'ol/ol.css';
+import './dataStepper.css';
 import { fromLonLat } from 'ol/proj';
 import VectorSource from 'ol/source/Vector';
 import VectorLayer from 'ol/layer/Vector';
@@ -320,19 +321,14 @@ export default function DataMap({
 
 	return (
 		// added width so we can manage the skeleton map size from the base page we use this component
-		<Box width={'100%'} height={'100%'}>
+		<Box sx={{ width: '100%', height: '100%' }}>
 			{loading && (
 				<Skeleton className="olmap" width={'100%'} height={'100%'} style={{ transform: 'none' }}></Skeleton>
 			)}
 			<div id="olmap" className="olmap"></div>
 			<Box
-				position={'absolute'}
-				top={'16px'}
-				left={'12px'}
-				display="flex"
-				flexDirection={'column'}
-				padding={'4px'}
 				sx={{
+					position: 'absolute', top: '16px', left: '12px', display: 'flex', flexDirection: 'column', padding: '4px',
 					borderRadius: '5px',
 					backgroundColor: darkTheme ? 'black' : 'white',
 					boxShadow: 1,

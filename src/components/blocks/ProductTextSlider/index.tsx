@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { payloadEditable } from '@payload-inline-visual-editor/react';
 import React, { useState } from 'react';
 
-import textLine from '@/assets/text-line.svg';
+import SplitTitle from '@/components/SplitTitle';
 
 const ProductTextSlider = ({ data }: { data: any }) => {
 	const [activeItem, setActiveItem] = useState(0);
@@ -14,26 +14,18 @@ const ProductTextSlider = ({ data }: { data: any }) => {
 		: [];
 
 	return (
-		<section id="prod-text-slider" className={clsx(data.background ?? '', 'flex')}>
+		<section id="prod-text-slider" className={clsx(data.background === 'gray' && 'bg-whitishGray', 'flex')}>
 			<div className="flex w-full max-w-[1200px] py-6 md:py-16 md:px-16 xl:px-16 px-4 mx-auto gap-16 flex-col">
 				<div>
-					{data.hero && ((data.hero?.url || (typeof data.hero === 'string' && (data.hero.startsWith('/') || data.hero.startsWith('http')) ? data.hero : null)) ? <Image src={(data.hero?.url || (typeof data.hero === 'string' && (data.hero.startsWith('/') || data.hero.startsWith('http')) ? data.hero : null))}  alt="hero"  width={800} height={600} /> : null )}
+					{data.hero?.url && (
+						<Image src={data.hero.url} alt={data.hero.alt || ''} width={data.hero.width || 1200} height={data.hero.height || 675} className="mx-auto h-auto" />
+					)}
 					{data.heroText && <p className="text-b2 text-gray text-center mt-2" {...payloadEditable(`content.${data.blockIndex}.heroText`)}>{data.heroText}</p>}
 				</div>
 
-				{data.title && (
+				{(data.title?.part1 || data.title?.part2) && (
 					<div className="text-center">
-						<h1 className="text-h1 font-black relative inline-block">
-							{data?.title?.part1}{' '}
-							<span className="relative">
-								{data?.title?.part2}
-								{ (textLine?.url || textLine) ? <Image
-									src={textLine?.url || textLine}
-									alt="decoration"
-									className="absolute mt-[-10px] z-[-1] left-[50%] translate-x-[-50%]"
-								 width={800} height={600} /> : null }
-							</span>
-						</h1>
+					<SplitTitle title={data.title} path={`content.${data.blockIndex}`} />
 					</div>
 				)}
 

@@ -19,27 +19,15 @@ export default function DataMapMini() {
 		<ThemeProvider theme={theme}>
 			<CssBaseline />
 			<Box
-				width="100%"
-				height="max-h-[400px]"
 				sx={{
+					width: '100%', height: 'max-h-[400px]',
 					flexGrow: 1,
 				}}>
 				<Box
-					width="100%"
-					height={'100%'}
-					// position={'fixed'}
-					// top={'104px'}
-					// right={{ xs: '16px', md: '24px' }}
-					// bottom={'20px'}
-					// left={{ xs: '81px', md: '89px' }}
-					display="flex"
-					flexDirection={{ xs: 'column', lg: 'row' }}
-					gap={3}>
+					sx={{ width: '100%', height: '100%', display: 'flex', flexDirection: { xs: 'column', lg: 'row' }, gap: 3 }}>
 					<Box
-						height={'100%'}
-						width={{ xs: '100%', lg: '100%' }}
-						// height={{ xs: '60%', lg: '100%' }}
-						className={'dataSelectionMap'}>
+						className={'dataSelectionMap'}
+						sx={{ height: '100%', width: { xs: '100%', lg: '100%' } }}>
 						<DataMap
 							darkTheme={false}
 							deletePolygon={deletePolygon}

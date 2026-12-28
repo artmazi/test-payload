@@ -13,13 +13,15 @@ export const HomeTitleDescriptionListBlock: Block = {
         description: 'If checked, this block will not be rendered on the frontend.',
       },
     },
-    {
-      name: 'title',
-      type: 'text',
-    },
+    { name: 'title', type: 'text' },
     {
       name: 'list',
-      type: 'text',
+      type: 'array',
+      admin: { components: { RowLabel: '/src/components/admin/ArrayRowLabel' } },
+      fields: [
+        { name: 'title', type: 'text' },
+        { name: 'description', type: 'textarea' },
+      ],
     },
   ],
 }

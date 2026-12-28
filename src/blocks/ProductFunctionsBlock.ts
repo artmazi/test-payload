@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { splitTitleField } from '../fields/splitTitleField'
 
 export const ProductFunctionsBlock: Block = {
   slug: 'productFunctions',
@@ -12,13 +13,17 @@ export const ProductFunctionsBlock: Block = {
         description: 'If checked, this block will not be rendered on the frontend.',
       },
     },
-    {
-      name: 'title',
-      type: 'text',
-    },
+    splitTitleField,
     {
       name: 'items',
-      type: 'text',
+      type: 'array',
+      labels: { singular: 'Step', plural: 'Steps' },
+      admin: { components: { RowLabel: '/src/components/admin/ArrayRowLabel' } },
+      fields: [
+        { name: 'title', type: 'text' },
+        { name: 'content', type: 'textarea' },
+        { name: 'picture', type: 'upload', relationTo: 'media' },
+      ],
     },
   ],
 }

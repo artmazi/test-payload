@@ -57,6 +57,7 @@ export const ProductTextWithPictureBlock: Block = {
               defaultValue: 'body',
               options: [
                 { label: 'Section title (centered)', value: 'sectionTitle' },
+                { label: 'Section title (centered, blue)', value: 'sectionTitleBlue' },
                 { label: 'Large heading (bold = blue)', value: 'heading' },
                 { label: 'Subheading', value: 'subheading' },
                 { label: 'Body text', value: 'body' },

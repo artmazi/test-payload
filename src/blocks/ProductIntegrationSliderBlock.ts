@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { splitTitleField } from '../fields/splitTitleField'
 
 export const ProductIntegrationSliderBlock: Block = {
   slug: 'productIntegrationSlider',
@@ -12,34 +13,22 @@ export const ProductIntegrationSliderBlock: Block = {
         description: 'If checked, this block will not be rendered on the frontend.',
       },
     },
-    {
-      name: 'imageType',
-      type: 'upload',
-      relationTo: 'media',
-    },
-    {
-      name: 'href',
-      type: 'text',
-    },
+    splitTitleField,
+    { name: 'content', type: 'richText' },
     {
       name: 'items',
-      type: 'text',
+      type: 'array',
+      labels: { singular: 'Slide', plural: 'Slides' },
+      fields: [
+        { name: 'title', type: 'richText' },
+        { name: 'picture', type: 'upload', relationTo: 'media' },
+      ],
     },
     {
-      name: 'classNames',
-      type: 'text',
-    },
-    {
-      name: 'title',
-      type: 'text',
-    },
-    {
-      name: 'contact',
-      type: 'text',
-    },
-    {
-      name: 'content',
-      type: 'textarea',
+      name: 'screenshots',
+      type: 'checkbox',
+      label: 'Pictures are screenshots',
+      admin: { description: 'Centers the pictures on the band instead of letting them stick out at the bottom.' },
     },
   ],
 }

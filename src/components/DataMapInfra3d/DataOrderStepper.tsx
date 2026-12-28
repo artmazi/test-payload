@@ -40,6 +40,40 @@ export const dataTypes = [
 	},
 ];
 
+// Colour key of the map; also shown above custom text on a full-page map
+export function DataLegend({ darkTheme = false }: { darkTheme?: boolean }) {
+	const { t } = useTranslation();
+	return (
+		<Box className={'dataSelectionLegend'} sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+			<Box sx={{ display: 'flex', gap: 1, alignItems: 'center', marginBottom: 1 }}>
+				<Typography data-testid="legendTitle" variant="body1">
+					{t('data_selection.legend_title')}
+				</Typography>
+				<Tooltip
+					title={t('data_selection.legend_tooltip')}
+					placement="bottom"
+					enterDelay={100}
+					classes={{
+						tooltip: 'legendTooltip',
+					}}>
+					<Help fontSize="small" sx={{ color: darkTheme ? 'white' : '#303030' }} />
+				</Tooltip>
+			</Box>
+			{dataTypes.map((item: any, index: number) => (
+				<Box
+					key={index}
+					sx={{ display: 'flex', gap: 0.5, marginTop: dataTypes.length - 1 === index ? 0.5 : 0, color: darkTheme ? 'white' : 'black' }}>
+					<Box sx={{ width: '20px', height: '20px', backgroundColor: item.color[0] }}></Box>
+					<Box sx={{ width: '20px', height: '20px', backgroundColor: item.color[1] }}></Box>
+					<Typography data-testid="legendLabel" variant="body2" sx={{ marginLeft: '4px' }}>
+						{item.label}
+					</Typography>
+				</Box>
+			))}
+		</Box>
+	);
+}
+
 export default function DataOrderStepper({
 	darkTheme,
 	zoom,
@@ -107,44 +141,14 @@ export default function DataOrderStepper({
 	}, [zoom]);
 
 	return (
-		<Box width={'100%'} height="100%" position="relative" overflow={'auto'}>
-			<Box paddingY={0} sx={{ color: darkTheme ? 'white' : 'black' }}>
-				<Box className={'dataSelectionLegend'} display={'flex'} flexDirection="column" gap={0.5}>
-					<Box display={'flex'} gap={1} alignItems={'center'} marginBottom={1}>
-						<Typography data-testid="legendTitle" variant="body1">
-							{t('data_selection.legend_title')}
-						</Typography>
-						<Tooltip
-							title={t('data_selection.legend_tooltip')}
-							placement="bottom"
-							enterDelay={100}
-							classes={{
-								tooltip: 'legendTooltip',
-							}}>
-							<Help fontSize="small" sx={{ color: darkTheme ? 'white' : '#303030' }} />
-						</Tooltip>
-					</Box>
-					{dataTypes.map((item: any, index: number) => (
-						<Box
-							key={index}
-							display={'flex'}
-							gap={0.5}
-							marginTop={dataTypes.length - 1 === index ? 0.5 : 0}
-							sx={{ color: darkTheme ? 'white' : 'black' }}>
-							<Box width={'20px'} height={'20px'} sx={{ backgroundColor: item.color[0] }}></Box>
-							<Box width={'20px'} height={'20px'} sx={{ backgroundColor: item.color[1] }}></Box>
-							<Typography data-testid="legendLabel" marginLeft={'4px'} variant="body2">
-								{item.label}
-							</Typography>
-						</Box>
-					))}
-				</Box>
+		<Box sx={{ width: '100%', height: '100%', position: 'relative', overflow: 'auto' }}>
+			<Box sx={{ paddingY: 0, color: darkTheme ? 'white' : 'black' }}>
+				<DataLegend darkTheme={darkTheme} />
 				<Divider variant="middle" sx={{ marginY: '16px' }} />
 				<Box
 					data-testid="dataSelectionStepperBox"
 					className="dataSelectionStepper"
-					display={'flex'}
-					flexDirection={'column'}>
+					sx={{ display: 'flex', flexDirection: 'column' }}>
 					<Typography data-testid="stepperTitle" gutterBottom variant="body1">
 						{t('stepper.title')}
 					</Typography>

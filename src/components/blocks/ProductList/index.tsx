@@ -10,11 +10,11 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
 
 import clsx from 'clsx';
-import textLine from '@/assets/text-line.svg';
+import SplitTitle from '@/components/SplitTitle';
 
 const ProductList = ({ data }: { data: any }) => {
 	// Only items with images go into the carousel
-	const itemsWithImages = useMemo(() => data.items.filter((item: any) => item.image), [data.items]);
+	const itemsWithImages = useMemo(() => (data.items || []).filter((item: any) => item.image?.url), [data.items]);
 
 	const [activeSlideIndex, setActiveSlideIndex] = useState(0);
 	const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -70,24 +70,14 @@ const ProductList = ({ data }: { data: any }) => {
 				<div className="flex w-full py-16 md:px-16 xl:px-32 px-4 mx-auto gap-16 flex-col">
 					{/* Title */}
 					<div className="text-center">
-						<h1 className="text-h1 font-black relative inline-block">
-							{data.title.part1}{' '}
-							<span className="relative">
-								{data.title.part2}
-								{ (textLine?.url || textLine) ? <Image
-									src={textLine?.url || textLine}
-									alt="decoration"
-									className="absolute mt-[-10px] z-[-1] left-[50%] translate-x-[-50%]"
-								 width={800} height={600} /> : null }
-							</span>
-						</h1>
+					<SplitTitle title={data.title} path={`content.${data.blockIndex}`} />
 					</div>
 
 					{/* Original multi-column list */}
 					<div className="max-w-[1100px] mx-auto w-full">
 						<div className="lg:columns-3 md:columns-2 sm:text-center md:text-left">
 							{(data.items || []).map((item: any, index: number) => {
-								const hasImage = !!item.image;
+								const hasImage = !!item.image?.url;
 								const isActive = activeItem === item;
 
 								return (
@@ -134,7 +124,7 @@ const ProductList = ({ data }: { data: any }) => {
 					</div>
 
 					{/* Compact Coverflow Carousel — only items with images */}
-					<div className="coverflow-wrapper relative mx-auto w-full">
+					{itemsWithImages.length > 0 && <div className="coverflow-wrapper relative mx-auto w-full">
 						<Swiper
 							modules={[EffectCoverflow]}
 							effect="coverflow"
@@ -167,13 +157,13 @@ const ProductList = ({ data }: { data: any }) => {
 										onClick={() => {
 											if (activeSlideIndex === index) openLightbox();
 										}}>
-										{ (item.image) ? <Image
-											src={item.image}
-											alt={item.name?.url || item.image}
-											alt={item.name}
+										<Image
+											src={item.image.url}
+											alt={item.name || ''}
 											className="w-full h-full object-cover"
-											loading="lazy"
-										 width={800} height={600} /> : null }
+											width={item.image.width || 800}
+											height={item.image.height || 600}
+										/>
 										<div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 										<div className="absolute bottom-0 left-0 right-0 p-4">
 											<p className="text-white text-b2 font-bold drop-shadow-lg leading-tight">
@@ -218,9 +208,8 @@ const ProductList = ({ data }: { data: any }) => {
 								<polyline points="9 6 15 12 9 18" />
 							</svg>
 						</button>
-					</div>
+					</div>}
 				</div>
-
 
 				{/* Lightbox */}
 				{lightboxOpen && activeItem && (
@@ -292,12 +281,13 @@ const ProductList = ({ data }: { data: any }) => {
 						<div
 							className="relative max-w-[90vw] max-h-[85vh] flex flex-col items-center"
 							onClick={(e) => e.stopPropagation()}>
-							{ (activeItem.image) ? <Image
-								src={activeItem.image}
-								alt={activeItem.name?.url || activeItem.image}
-								alt={activeItem.name}
-								className="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl"
-							 width={800} height={600} /> : null }
+							<Image
+								src={activeItem.image.url}
+								alt={activeItem.name || ''}
+								className="w-auto max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl"
+								width={activeItem.image.width || 1200}
+								height={activeItem.image.height || 900}
+							/>
 							<p className="text-white text-h3 font-bold mt-4 drop-shadow-lg">{activeItem.name}</p>
 						</div>
 					</div>

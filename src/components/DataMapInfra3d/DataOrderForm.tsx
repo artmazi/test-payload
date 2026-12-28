@@ -33,12 +33,7 @@ export default function DataOrderForm({
 	return (
 		<Box
 			data-testid="stepperForm"
-			width="100%"
-			display={'flex'}
-			flexDirection="column"
-			gap={2}
-			paddingY={1}
-			marginTop={1}>
+			sx={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 2, paddingY: 1, marginTop: 1 }}>
 			<TextField
 				data-testid="firstnameInput"
 				classes={{
@@ -81,8 +76,8 @@ export default function DataOrderForm({
 				label={t('spec_form.form_email')}
 				helperText={errors.email && t('spec_form.form_err_email')}
 			/>
-			<Box display={'block'}>
-				<Box width="calc(100% + 8px)" height="auto">
+			<Box sx={{ display: 'block' }}>
+				<Box sx={{ width: 'calc(100% + 8px)', height: 'auto' }}>
 					<IntlTelInput
 						containerClassName={
 							darkTheme

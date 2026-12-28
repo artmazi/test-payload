@@ -12,13 +12,19 @@ export const ProductBeforeAfterSliderBlock: Block = {
         description: 'If checked, this block will not be rendered on the frontend.',
       },
     },
-    {
-      name: 'title',
-      type: 'text',
-    },
+    { name: 'title', type: 'text' },
     {
       name: 'content',
-      type: 'textarea',
+      type: 'array',
+      label: 'Comparisons',
+      labels: { singular: 'Comparison', plural: 'Comparisons' },
+      admin: { components: { RowLabel: '/src/components/admin/ArrayRowLabel' } },
+      fields: [
+        { name: 'title', type: 'text' },
+        { name: 'text', type: 'textarea' },
+        { name: 'picBefore', type: 'upload', relationTo: 'media', label: 'Picture before' },
+        { name: 'picAfter', type: 'upload', relationTo: 'media', label: 'Picture after' },
+      ],
     },
   ],
 }

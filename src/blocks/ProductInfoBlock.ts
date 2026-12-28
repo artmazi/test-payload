@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { buttonsField } from '../fields/buttonsField'
 
 export const ProductInfoBlock: Block = {
   slug: 'productInfo',
@@ -12,38 +13,10 @@ export const ProductInfoBlock: Block = {
         description: 'If checked, this block will not be rendered on the frontend.',
       },
     },
-    {
-      name: 'sub_title',
-      type: 'text',
-    },
-    {
-      name: 'image',
-      type: 'upload',
-      relationTo: 'media',
-    },
-    {
-      name: 'button2',
-      type: 'text',
-    },
-    {
-      name: 'text',
-      type: 'textarea',
-    },
-    {
-      name: 'button1',
-      type: 'text',
-    },
-    {
-      name: 'title',
-      type: 'text',
-    },
-    {
-      name: 'button1Link',
-      type: 'text',
-    },
-    {
-      name: 'button2Link',
-      type: 'text',
-    },
+    { name: 'title', type: 'text' },
+    { name: 'sub_title', type: 'text', label: 'Subtitle' },
+    { name: 'text', type: 'richText' },
+    { name: 'image', type: 'upload', relationTo: 'media' },
+    buttonsField,
   ],
 }

@@ -17,6 +17,7 @@ const splits: Record<string, [string, string]> = {
 
 const textStyles: Record<string, string> = {
 	sectionTitle: 'text-h2 font-bold text-black text-center',
+	sectionTitleBlue: 'text-h2 md:text-h1 font-black leading-tight text-sky text-center',
 	heading: 'text-h2 md:text-h1 font-black leading-tight text-teal max-md:hyphens-auto [&_strong]:text-sky [&_strong]:font-black',
 	subheading: 'text-h3 font-bold text-black',
 	body: 'text-b1 text-gray [&_strong]:font-bold',

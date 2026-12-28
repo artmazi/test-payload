@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { buttonsField } from '../fields/buttonsField'
 
 export const ProductTextWithMapBlock: Block = {
   slug: 'productTextWithMap',
@@ -12,13 +13,12 @@ export const ProductTextWithMapBlock: Block = {
         description: 'If checked, this block will not be rendered on the frontend.',
       },
     },
-    {
-      name: 'bigMap',
-      type: 'text',
-    },
+    { name: 'bigMap', type: 'checkbox', label: 'Full-page map' },
     {
       name: 'content',
-      type: 'textarea',
+      type: 'richText',
+      admin: { description: 'Text next to the map. A full-page map without text shows the data order form instead.' },
     },
+    buttonsField,
   ],
 }

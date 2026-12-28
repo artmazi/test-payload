@@ -1,3 +1,6 @@
+#olmap {
+  height: 100%;
+}
 .inputField label {
   font-size: 12px;
 }

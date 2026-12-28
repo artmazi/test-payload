@@ -1,20 +1,20 @@
 "use client";
 
 import clsx from 'clsx';
-import Image from 'next/image';
 import React, { useState } from 'react';
 
-import textLine from '@/assets/text-line.svg';
+import SplitTitle from '@/components/SplitTitle';
 import { bgImage } from '@/helpers/bgImage';
+import { richTextToHtml } from '@/helpers/richText';
 
 const ProductFeatures = ({ data }: { data: any }) => {
 	const center = data.center ?? false;
 	const [activeItem, setActiveItem] = useState(0);
 	const sliderItems = (data.items || []).map((s: any, i: number) => ({
 		id: i,
-		new: s.isNew,
+		new: s.newTag,
 		title: s.title,
-		image: s.image,
+		image: s.image?.url,
 		content: s.content,
 	}));
 
@@ -22,17 +22,7 @@ const ProductFeatures = ({ data }: { data: any }) => {
 		<section id="prod-features" className="flex">
 			<div className="flex w-full py-16 md:px-16 xl:px-32 px-4 mx-auto gap-16 flex-col">
 				<div className="text-center">
-					<h1 className="text-h1 font-black relative inline-block">
-						{data.title.part1}{' '}
-						<span className="relative">
-							{data.title.part2}
-							{ (textLine?.url || textLine) ? <Image
-								src={textLine?.url || textLine}
-								alt="decoration"
-								className="absolute mt-[-10px] z-[-1] left-[50%] translate-x-[-50%]"
-							 width={800} height={600} /> : null }
-						</span>
-					</h1>
+					<SplitTitle title={data.title} path={`content.${data.blockIndex}`} />
 				</div>
 				<div className="flex flex-1 lg:gap-16 xl:mr-[-8rem] flex-col lg:flex-row !min-h-fit 2xl:!min-h-[500px]">
 					<div className={clsx('flex gap-8 flex-col order-2 lg:order-1', center ? 'flex-2' : 'flex-3')}>
@@ -52,7 +42,7 @@ const ProductFeatures = ({ data }: { data: any }) => {
 										{s.new && <span className="absolute top-0 left-0 p-2 text-orange">NEW</span>}
 										<h3 className="text-h3">{s.title}</h3>
 										{activeItem === s.id && (
-											<p className="text-gray text-b1 mt-3">{sliderItems[activeItem].content}</p>
+											<p className="text-gray text-b1 mt-3 [&_a]:text-sky" dangerouslySetInnerHTML={{ __html: richTextToHtml(s.content) }} />
 										)}
 									</div>
 								);
@@ -62,8 +52,8 @@ const ProductFeatures = ({ data }: { data: any }) => {
 					<div
 						className={clsx(
 							'flex items-center bg-no-repeat bg-center mb-4 order-1 lg:order-2 min-h-[300px] lg:min-h-fit',
-							center ? 'lg:bg-center-center bg-contain flex-5' : 'lg:bg-left-top bg-cover flex-4',
-							data.itemsBgSize ?? ''
+							center ? 'flex-5' : 'lg:bg-left-top flex-4',
+							center || data.fitImage ? 'bg-contain' : 'bg-cover'
 						)}
 						style={{ backgroundImage: bgImage(sliderItems[activeItem]?.image, 1200) }}
 					/>

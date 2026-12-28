@@ -20,14 +20,14 @@ const ProductBeforeAfterSlider = ({ data }: { data: any }) => {
 								<div key={_i} className="mt-4 mb-16">
 									<div className="text-center gap-8 flex flex-col">
 										<h1 className="text-h1 font-black relative inline-block">{d.title}</h1>
-										<p className="text-b1">{d.text}</p>
+										<p className="text-b1 whitespace-pre-line">{d.text}</p>
 									</div>
-									{d.picBefore && d.picAfter && (
+									{d.picBefore?.url && d.picAfter?.url && (
 										<div className="max-h-[400px] my-8">
 											<ReactCompareImage
 												aspectRatio="wider"
-												leftImage={d.picBefore}
-												rightImage={d.picAfter}
+												leftImage={d.picBefore.url}
+												rightImage={d.picAfter.url}
 											/>
 										</div>
 									)}

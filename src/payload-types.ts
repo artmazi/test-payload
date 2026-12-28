@@ -411,7 +411,7 @@ export interface Page {
             rows?:
               | {
                   layout: 'text' | 'textLeft' | 'textLeftBg' | 'textRight' | 'textRightBg';
-                  textStyle: 'sectionTitle' | 'heading' | 'subheading' | 'body';
+                  textStyle: 'sectionTitle' | 'sectionTitleBlue' | 'heading' | 'subheading' | 'body';
                   /**
                    * Desktop only; on phones the picture sits above the text.
                    */
@@ -556,8 +556,19 @@ export interface Page {
              * If checked, this block will not be rendered on the frontend.
              */
             hideBlock?: boolean | null;
-            title?: string | null;
-            items?: string | null;
+            title?: {
+              part1?: string | null;
+              part2?: string | null;
+              part3?: string | null;
+            };
+            items?:
+              | {
+                  title?: string | null;
+                  content?: string | null;
+                  picture?: (string | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'productFunctions';
@@ -567,10 +578,21 @@ export interface Page {
              * If checked, this block will not be rendered on the frontend.
              */
             hideBlock?: boolean | null;
-            title?: string | null;
+            title?: {
+              part1?: string | null;
+              part2?: string | null;
+              part3?: string | null;
+            };
+            background?: ('none' | 'gray') | null;
+            hero?: (string | null) | Media;
             heroText?: string | null;
-            hero?: string | null;
-            background?: string | null;
+            items?:
+              | {
+                  title?: string | null;
+                  content?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'productTextSlider';
@@ -687,14 +709,40 @@ export interface Page {
              * If checked, this block will not be rendered on the frontend.
              */
             hideBlock?: boolean | null;
-            sub_title?: string | null;
-            image?: (string | null) | Media;
-            button2?: string | null;
-            text?: string | null;
-            button1?: string | null;
             title?: string | null;
-            button1Link?: string | null;
-            button2Link?: string | null;
+            sub_title?: string | null;
+            text?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            image?: (string | null) | Media;
+            buttons?:
+              | {
+                  type?: ('page' | 'custom') | null;
+                  page?: (string | null) | Page;
+                  /**
+                   * Site path without locale (e.g. /verwaltungen/platform) or a full URL.
+                   */
+                  url?: string | null;
+                  /**
+                   * Leave empty to use the page title.
+                   */
+                  title?: string | null;
+                  style: 'primary' | 'secondary';
+                  id?: string | null;
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'productInfo';
@@ -704,10 +752,36 @@ export interface Page {
              * If checked, this block will not be rendered on the frontend.
              */
             hideBlock?: boolean | null;
-            title?: string | null;
-            items?: string | null;
-            center?: string | null;
-            itemsBgSize?: string | null;
+            title?: {
+              part1?: string | null;
+              part2?: string | null;
+              part3?: string | null;
+            };
+            items?:
+              | {
+                  title?: string | null;
+                  content?: {
+                    root: {
+                      type: string;
+                      children: {
+                        type: any;
+                        version: number;
+                        [k: string]: unknown;
+                      }[];
+                      direction: ('ltr' | 'rtl') | null;
+                      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                      indent: number;
+                      version: number;
+                    };
+                    [k: string]: unknown;
+                  } | null;
+                  image?: (string | null) | Media;
+                  newTag?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            center?: boolean | null;
+            fitImage?: boolean | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'productFeatures';
@@ -718,7 +792,15 @@ export interface Page {
              */
             hideBlock?: boolean | null;
             title?: string | null;
-            content?: string | null;
+            content?:
+              | {
+                  title?: string | null;
+                  text?: string | null;
+                  picBefore?: (string | null) | Media;
+                  picAfter?: (string | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'productBeforeAfterSlider';
@@ -728,8 +810,21 @@ export interface Page {
              * If checked, this block will not be rendered on the frontend.
              */
             hideBlock?: boolean | null;
-            title?: string | null;
-            items?: string | null;
+            title?: {
+              part1?: string | null;
+              part2?: string | null;
+              part3?: string | null;
+            };
+            items?:
+              | {
+                  name?: string | null;
+                  /**
+                   * Optional. Items with a picture also appear in the carousel.
+                   */
+                  image?: (string | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
             video?: string | null;
             id?: string | null;
             blockName?: string | null;
@@ -741,7 +836,13 @@ export interface Page {
              */
             hideBlock?: boolean | null;
             title?: string | null;
-            list?: string | null;
+            list?:
+              | {
+                  title?: string | null;
+                  description?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'homeTitleDescriptionList';
@@ -754,6 +855,10 @@ export interface Page {
             bgImage?: (string | null) | Media;
             title?: string | null;
             oneColumn?: boolean | null;
+            hideCheck?: boolean | null;
+            /**
+             * **bold** and [link text](https://…) are supported.
+             */
             checklist?: string[] | null;
             items?:
               | {
@@ -992,8 +1097,41 @@ export interface Page {
              * If checked, this block will not be rendered on the frontend.
              */
             hideBlock?: boolean | null;
-            bigMap?: string | null;
-            content?: string | null;
+            bigMap?: boolean | null;
+            /**
+             * Text next to the map. A full-page map without text shows the data order form instead.
+             */
+            content?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            buttons?:
+              | {
+                  type?: ('page' | 'custom') | null;
+                  page?: (string | null) | Page;
+                  /**
+                   * Site path without locale (e.g. /verwaltungen/platform) or a full URL.
+                   */
+                  url?: string | null;
+                  /**
+                   * Leave empty to use the page title.
+                   */
+                  title?: string | null;
+                  style: 'primary' | 'secondary';
+                  id?: string | null;
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'productTextWithMap';
@@ -1003,13 +1141,51 @@ export interface Page {
              * If checked, this block will not be rendered on the frontend.
              */
             hideBlock?: boolean | null;
-            imageType?: (string | null) | Media;
-            href?: string | null;
-            items?: string | null;
-            classNames?: string | null;
-            title?: string | null;
-            contact?: string | null;
-            content?: string | null;
+            title?: {
+              part1?: string | null;
+              part2?: string | null;
+              part3?: string | null;
+            };
+            content?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            items?:
+              | {
+                  title?: {
+                    root: {
+                      type: string;
+                      children: {
+                        type: any;
+                        version: number;
+                        [k: string]: unknown;
+                      }[];
+                      direction: ('ltr' | 'rtl') | null;
+                      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                      indent: number;
+                      version: number;
+                    };
+                    [k: string]: unknown;
+                  } | null;
+                  picture?: (string | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Centers the pictures on the band instead of letting them stick out at the bottom.
+             */
+            screenshots?: boolean | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'productIntegrationSlider';
@@ -1407,7 +1583,7 @@ export interface Template {
             rows?:
               | {
                   layout: 'text' | 'textLeft' | 'textLeftBg' | 'textRight' | 'textRightBg';
-                  textStyle: 'sectionTitle' | 'heading' | 'subheading' | 'body';
+                  textStyle: 'sectionTitle' | 'sectionTitleBlue' | 'heading' | 'subheading' | 'body';
                   /**
                    * Desktop only; on phones the picture sits above the text.
                    */
@@ -1552,8 +1728,19 @@ export interface Template {
              * If checked, this block will not be rendered on the frontend.
              */
             hideBlock?: boolean | null;
-            title?: string | null;
-            items?: string | null;
+            title?: {
+              part1?: string | null;
+              part2?: string | null;
+              part3?: string | null;
+            };
+            items?:
+              | {
+                  title?: string | null;
+                  content?: string | null;
+                  picture?: (string | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'productFunctions';
@@ -1563,10 +1750,21 @@ export interface Template {
              * If checked, this block will not be rendered on the frontend.
              */
             hideBlock?: boolean | null;
-            title?: string | null;
+            title?: {
+              part1?: string | null;
+              part2?: string | null;
+              part3?: string | null;
+            };
+            background?: ('none' | 'gray') | null;
+            hero?: (string | null) | Media;
             heroText?: string | null;
-            hero?: string | null;
-            background?: string | null;
+            items?:
+              | {
+                  title?: string | null;
+                  content?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'productTextSlider';
@@ -1683,14 +1881,40 @@ export interface Template {
              * If checked, this block will not be rendered on the frontend.
              */
             hideBlock?: boolean | null;
-            sub_title?: string | null;
-            image?: (string | null) | Media;
-            button2?: string | null;
-            text?: string | null;
-            button1?: string | null;
             title?: string | null;
-            button1Link?: string | null;
-            button2Link?: string | null;
+            sub_title?: string | null;
+            text?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            image?: (string | null) | Media;
+            buttons?:
+              | {
+                  type?: ('page' | 'custom') | null;
+                  page?: (string | null) | Page;
+                  /**
+                   * Site path without locale (e.g. /verwaltungen/platform) or a full URL.
+                   */
+                  url?: string | null;
+                  /**
+                   * Leave empty to use the page title.
+                   */
+                  title?: string | null;
+                  style: 'primary' | 'secondary';
+                  id?: string | null;
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'productInfo';
@@ -1700,10 +1924,36 @@ export interface Template {
              * If checked, this block will not be rendered on the frontend.
              */
             hideBlock?: boolean | null;
-            title?: string | null;
-            items?: string | null;
-            center?: string | null;
-            itemsBgSize?: string | null;
+            title?: {
+              part1?: string | null;
+              part2?: string | null;
+              part3?: string | null;
+            };
+            items?:
+              | {
+                  title?: string | null;
+                  content?: {
+                    root: {
+                      type: string;
+                      children: {
+                        type: any;
+                        version: number;
+                        [k: string]: unknown;
+                      }[];
+                      direction: ('ltr' | 'rtl') | null;
+                      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                      indent: number;
+                      version: number;
+                    };
+                    [k: string]: unknown;
+                  } | null;
+                  image?: (string | null) | Media;
+                  newTag?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            center?: boolean | null;
+            fitImage?: boolean | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'productFeatures';
@@ -1714,7 +1964,15 @@ export interface Template {
              */
             hideBlock?: boolean | null;
             title?: string | null;
-            content?: string | null;
+            content?:
+              | {
+                  title?: string | null;
+                  text?: string | null;
+                  picBefore?: (string | null) | Media;
+                  picAfter?: (string | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'productBeforeAfterSlider';
@@ -1724,8 +1982,21 @@ export interface Template {
              * If checked, this block will not be rendered on the frontend.
              */
             hideBlock?: boolean | null;
-            title?: string | null;
-            items?: string | null;
+            title?: {
+              part1?: string | null;
+              part2?: string | null;
+              part3?: string | null;
+            };
+            items?:
+              | {
+                  name?: string | null;
+                  /**
+                   * Optional. Items with a picture also appear in the carousel.
+                   */
+                  image?: (string | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
             video?: string | null;
             id?: string | null;
             blockName?: string | null;
@@ -1737,7 +2008,13 @@ export interface Template {
              */
             hideBlock?: boolean | null;
             title?: string | null;
-            list?: string | null;
+            list?:
+              | {
+                  title?: string | null;
+                  description?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'homeTitleDescriptionList';
@@ -1750,6 +2027,10 @@ export interface Template {
             bgImage?: (string | null) | Media;
             title?: string | null;
             oneColumn?: boolean | null;
+            hideCheck?: boolean | null;
+            /**
+             * **bold** and [link text](https://…) are supported.
+             */
             checklist?: string[] | null;
             items?:
               | {
@@ -1988,8 +2269,41 @@ export interface Template {
              * If checked, this block will not be rendered on the frontend.
              */
             hideBlock?: boolean | null;
-            bigMap?: string | null;
-            content?: string | null;
+            bigMap?: boolean | null;
+            /**
+             * Text next to the map. A full-page map without text shows the data order form instead.
+             */
+            content?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            buttons?:
+              | {
+                  type?: ('page' | 'custom') | null;
+                  page?: (string | null) | Page;
+                  /**
+                   * Site path without locale (e.g. /verwaltungen/platform) or a full URL.
+                   */
+                  url?: string | null;
+                  /**
+                   * Leave empty to use the page title.
+                   */
+                  title?: string | null;
+                  style: 'primary' | 'secondary';
+                  id?: string | null;
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'productTextWithMap';
@@ -1999,13 +2313,51 @@ export interface Template {
              * If checked, this block will not be rendered on the frontend.
              */
             hideBlock?: boolean | null;
-            imageType?: (string | null) | Media;
-            href?: string | null;
-            items?: string | null;
-            classNames?: string | null;
-            title?: string | null;
-            contact?: string | null;
-            content?: string | null;
+            title?: {
+              part1?: string | null;
+              part2?: string | null;
+              part3?: string | null;
+            };
+            content?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            items?:
+              | {
+                  title?: {
+                    root: {
+                      type: string;
+                      children: {
+                        type: any;
+                        version: number;
+                        [k: string]: unknown;
+                      }[];
+                      direction: ('ltr' | 'rtl') | null;
+                      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                      indent: number;
+                      version: number;
+                    };
+                    [k: string]: unknown;
+                  } | null;
+                  picture?: (string | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Centers the pictures on the band instead of letting them stick out at the bottom.
+             */
+            screenshots?: boolean | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'productIntegrationSlider';
@@ -2584,8 +2936,21 @@ export interface TemplatesSelect<T extends boolean = true> {
           | T
           | {
               hideBlock?: T;
-              title?: T;
-              items?: T;
+              title?:
+                | T
+                | {
+                    part1?: T;
+                    part2?: T;
+                    part3?: T;
+                  };
+              items?:
+                | T
+                | {
+                    title?: T;
+                    content?: T;
+                    picture?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -2593,10 +2958,23 @@ export interface TemplatesSelect<T extends boolean = true> {
           | T
           | {
               hideBlock?: T;
-              title?: T;
-              heroText?: T;
-              hero?: T;
+              title?:
+                | T
+                | {
+                    part1?: T;
+                    part2?: T;
+                    part3?: T;
+                  };
               background?: T;
+              hero?: T;
+              heroText?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    content?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -2667,14 +3045,20 @@ export interface TemplatesSelect<T extends boolean = true> {
           | T
           | {
               hideBlock?: T;
-              sub_title?: T;
-              image?: T;
-              button2?: T;
-              text?: T;
-              button1?: T;
               title?: T;
-              button1Link?: T;
-              button2Link?: T;
+              sub_title?: T;
+              text?: T;
+              image?: T;
+              buttons?:
+                | T
+                | {
+                    type?: T;
+                    page?: T;
+                    url?: T;
+                    title?: T;
+                    style?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -2682,10 +3066,24 @@ export interface TemplatesSelect<T extends boolean = true> {
           | T
           | {
               hideBlock?: T;
-              title?: T;
-              items?: T;
+              title?:
+                | T
+                | {
+                    part1?: T;
+                    part2?: T;
+                    part3?: T;
+                  };
+              items?:
+                | T
+                | {
+                    title?: T;
+                    content?: T;
+                    image?: T;
+                    newTag?: T;
+                    id?: T;
+                  };
               center?: T;
-              itemsBgSize?: T;
+              fitImage?: T;
               id?: T;
               blockName?: T;
             };
@@ -2694,7 +3092,15 @@ export interface TemplatesSelect<T extends boolean = true> {
           | {
               hideBlock?: T;
               title?: T;
-              content?: T;
+              content?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    picBefore?: T;
+                    picAfter?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -2702,8 +3108,20 @@ export interface TemplatesSelect<T extends boolean = true> {
           | T
           | {
               hideBlock?: T;
-              title?: T;
-              items?: T;
+              title?:
+                | T
+                | {
+                    part1?: T;
+                    part2?: T;
+                    part3?: T;
+                  };
+              items?:
+                | T
+                | {
+                    name?: T;
+                    image?: T;
+                    id?: T;
+                  };
               video?: T;
               id?: T;
               blockName?: T;
@@ -2713,7 +3131,13 @@ export interface TemplatesSelect<T extends boolean = true> {
           | {
               hideBlock?: T;
               title?: T;
-              list?: T;
+              list?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -2724,6 +3148,7 @@ export interface TemplatesSelect<T extends boolean = true> {
               bgImage?: T;
               title?: T;
               oneColumn?: T;
+              hideCheck?: T;
               checklist?: T;
               items?:
                 | T
@@ -2821,6 +3246,16 @@ export interface TemplatesSelect<T extends boolean = true> {
               hideBlock?: T;
               bigMap?: T;
               content?: T;
+              buttons?:
+                | T
+                | {
+                    type?: T;
+                    page?: T;
+                    url?: T;
+                    title?: T;
+                    style?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -2828,13 +3263,22 @@ export interface TemplatesSelect<T extends boolean = true> {
           | T
           | {
               hideBlock?: T;
-              imageType?: T;
-              href?: T;
-              items?: T;
-              classNames?: T;
-              title?: T;
-              contact?: T;
+              title?:
+                | T
+                | {
+                    part1?: T;
+                    part2?: T;
+                    part3?: T;
+                  };
               content?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    picture?: T;
+                    id?: T;
+                  };
+              screenshots?: T;
               id?: T;
               blockName?: T;
             };
@@ -3188,8 +3632,21 @@ export interface PagesSelect<T extends boolean = true> {
           | T
           | {
               hideBlock?: T;
-              title?: T;
-              items?: T;
+              title?:
+                | T
+                | {
+                    part1?: T;
+                    part2?: T;
+                    part3?: T;
+                  };
+              items?:
+                | T
+                | {
+                    title?: T;
+                    content?: T;
+                    picture?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -3197,10 +3654,23 @@ export interface PagesSelect<T extends boolean = true> {
           | T
           | {
               hideBlock?: T;
-              title?: T;
-              heroText?: T;
-              hero?: T;
+              title?:
+                | T
+                | {
+                    part1?: T;
+                    part2?: T;
+                    part3?: T;
+                  };
               background?: T;
+              hero?: T;
+              heroText?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    content?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -3271,14 +3741,20 @@ export interface PagesSelect<T extends boolean = true> {
           | T
           | {
               hideBlock?: T;
-              sub_title?: T;
-              image?: T;
-              button2?: T;
-              text?: T;
-              button1?: T;
               title?: T;
-              button1Link?: T;
-              button2Link?: T;
+              sub_title?: T;
+              text?: T;
+              image?: T;
+              buttons?:
+                | T
+                | {
+                    type?: T;
+                    page?: T;
+                    url?: T;
+                    title?: T;
+                    style?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -3286,10 +3762,24 @@ export interface PagesSelect<T extends boolean = true> {
           | T
           | {
               hideBlock?: T;
-              title?: T;
-              items?: T;
+              title?:
+                | T
+                | {
+                    part1?: T;
+                    part2?: T;
+                    part3?: T;
+                  };
+              items?:
+                | T
+                | {
+                    title?: T;
+                    content?: T;
+                    image?: T;
+                    newTag?: T;
+                    id?: T;
+                  };
               center?: T;
-              itemsBgSize?: T;
+              fitImage?: T;
               id?: T;
               blockName?: T;
             };
@@ -3298,7 +3788,15 @@ export interface PagesSelect<T extends boolean = true> {
           | {
               hideBlock?: T;
               title?: T;
-              content?: T;
+              content?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    picBefore?: T;
+                    picAfter?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -3306,8 +3804,20 @@ export interface PagesSelect<T extends boolean = true> {
           | T
           | {
               hideBlock?: T;
-              title?: T;
-              items?: T;
+              title?:
+                | T
+                | {
+                    part1?: T;
+                    part2?: T;
+                    part3?: T;
+                  };
+              items?:
+                | T
+                | {
+                    name?: T;
+                    image?: T;
+                    id?: T;
+                  };
               video?: T;
               id?: T;
               blockName?: T;
@@ -3317,7 +3827,13 @@ export interface PagesSelect<T extends boolean = true> {
           | {
               hideBlock?: T;
               title?: T;
-              list?: T;
+              list?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -3328,6 +3844,7 @@ export interface PagesSelect<T extends boolean = true> {
               bgImage?: T;
               title?: T;
               oneColumn?: T;
+              hideCheck?: T;
               checklist?: T;
               items?:
                 | T
@@ -3425,6 +3942,16 @@ export interface PagesSelect<T extends boolean = true> {
               hideBlock?: T;
               bigMap?: T;
               content?: T;
+              buttons?:
+                | T
+                | {
+                    type?: T;
+                    page?: T;
+                    url?: T;
+                    title?: T;
+                    style?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -3432,13 +3959,22 @@ export interface PagesSelect<T extends boolean = true> {
           | T
           | {
               hideBlock?: T;
-              imageType?: T;
-              href?: T;
-              items?: T;
-              classNames?: T;
-              title?: T;
-              contact?: T;
+              title?:
+                | T
+                | {
+                    part1?: T;
+                    part2?: T;
+                    part3?: T;
+                  };
               content?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    picture?: T;
+                    id?: T;
+                  };
+              screenshots?: T;
               id?: T;
               blockName?: T;
             };

@@ -7,6 +7,7 @@ import React from 'react';
 
 import checkOrange from '@/assets/check-orange.svg';
 import { bgImage } from '@/helpers/bgImage';
+import { md2html } from '@/helpers/markdown';
 
 const HomeInfo = ({ data }: { data: any }) => {
 	const bgUrl = data.bgImage?.url || (typeof data.bgImage === 'string' ? data.bgImage : null);
@@ -27,8 +28,8 @@ const HomeInfo = ({ data }: { data: any }) => {
 				<ul className={clsx('grid grid-cols-1 gap-x-8 gap-y-4', !data.oneColumn && 'md:grid-cols-2')} {...payloadEditable(`content.${data.blockIndex}.checklist`)}>
 					{(data.checklist || []).map((text: string, _i: number) => (
 						<li className="flex items-start gap-2" key={_i}>
-							<Image src={checkOrange} alt="" className="h-6 w-6 shrink-0" width={24} height={24} />
-							<span>{text}</span>
+							{!data.hideCheck && <Image src={checkOrange} alt="" className="h-6 w-6 shrink-0" width={24} height={24} />}
+							<span className="whitespace-pre-line" dangerouslySetInnerHTML={{ __html: md2html(text.replace(/&/g, '&amp;').replace(/</g, '&lt;')) }} />
 						</li>
 					))}
 				</ul>

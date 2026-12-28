@@ -69,25 +69,15 @@ export default function DataMapPage(data: any) {
 		<ThemeProvider theme={theme}>
 			<CssBaseline />
 			<Box
-				height={'100vh'}
 				sx={{
+					height: '100vh',
 					flexGrow: 1,
 				}}>
 				<Box
-					height={'100%'}
-					// position={'fixed'}
-					// top={'104px'}
-					// right={{ xs: '16px', md: '24px' }}
-					// bottom={'20px'}
-					// left={{ xs: '81px', md: '89px' }}
-					display="flex"
-					flexDirection={{ xs: 'column', lg: 'row' }}
-					gap={3}>
+					sx={{ height: '100%', display: 'flex', flexDirection: { xs: 'column', lg: 'row' }, gap: 3 }}>
 					<Box
-						height={'100%'}
-						width={{ xs: '100%', lg: '70%' }}
-						// height={{ xs: '60%', lg: '100%' }}
-						className={'dataSelectionMap'}>
+						className={'dataSelectionMap'}
+						sx={{ height: '100%', width: { xs: '100%', lg: '70%' } }}>
 						<DataMap
 							darkTheme={false}
 							deletePolygon={deletePolygon}
@@ -101,9 +91,7 @@ export default function DataMapPage(data: any) {
 						/>
 					</Box>
 					<Box
-						padding={{ xs: 4, lg: 2 }}
-						width={{ xs: '100%', lg: '30%' }}
-						height={{ xs: '40%', lg: '100%' }}>
+						sx={{ padding: { xs: 4, lg: 2 }, width: { xs: '100%', lg: '30%' }, height: { xs: '40%', lg: '100%' } }}>
 						{data.content ? (
 							data.content
 						) : (

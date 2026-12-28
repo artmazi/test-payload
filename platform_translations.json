@@ -240,5 +240,56 @@
       }
     },
     "title": "Use cases"
+  },
+  "data_selection": {
+    "legend_item_1": "Die neuesten Daten",
+    "legend_item_2": "Daten von vor 3-4 Jahren",
+    "legend_item_3": "Daten älter als 4 Jahre",
+    "legend_item_4": "Keine Daten vorhanden",
+    "legend_title": "Verfügbare Daten",
+    "legend_tooltip": "In lila Farbtönen dargestellte Abschnitte: Möglichen Zugriff prüfen wir gerne mit Eigentümer."
+  },
+  "stepper": {
+    "button_back": "Zurück",
+    "button_delete": "Auswahl",
+    "button_finish": "Anfrage absenden",
+    "button_next": "Weiter",
+    "button_reset": "Zurücksetzen",
+    "description": "Sie können in drei Schritten loslegen: Erkunden Sie unsere Karte, wählen Sie die Daten und füllen Sie das Anfrageformular aus, um einen Zugriff auf den digitalen Infrastrukturkorridor zu erhalten.",
+    "description_1": "Erkunden Sie die Karte und zoomen Sie in den gewünschten Bereich. Die Karte zeigt Ihnen, welche Daten verfügbar sind. ",
+    "description_2": "Definieren Sie auf der Karte den Bereich Ihres Projektes durch Zeichnen eines Polygons.",
+    "description_3": "Bitte geben Sie Ihre Kontaktdaten an.*",
+    "description_privacy": "* Die persönlichen Daten werden ausschliesslich dazu verwendet, sich in dieser Angelegenheit mit Ihnen in Verbindung zu setzen.",
+    "end_message": "Vielen Dank! Einer unserer Mitarbeiter meldet sich in Kürze und wird Ihnen ein Angebot unterbreiten. ",
+    "step_title_1": "Karte erkunden",
+    "step_title_2": "Ausschnitt wählen",
+    "step_title_3": "Anfrage absenden",
+    "title": "Datenlizenzierung"
+  },
+  "spec_form": {
+    "description": "Bitte geben Sie uns die Kontakt-Details sowie Ihr Interessensgebiet an",
+    "form_email": "Email",
+    "form_err_email": "Email ist ungültig",
+    "form_err_firstname": "Vorname ist erforderlich",
+    "form_err_info": "Bitte wählen Sie eine Option",
+    "form_err_lastname": "Nachname ist erforderlich",
+    "form_err_mobile": "Telefonnummer ist ungültig",
+    "form_err_privacy": "Ihr Einverständnis mit unserer Datenschutzrichtlinie ist erforderlich",
+    "form_firstname": "Vorname",
+    "form_info": "Ich interessiere mich für:",
+    "form_lastname": "Nachname",
+    "form_message": "Beschreiben Sie uns kurz Ihr Projekt und Ihre Ziele. Wie können wir Ihnen helfen?",
+    "form_mobile": "Telefonnummer",
+    "form_privacy": "Ich erkläre mich damit einverstanden, dass meine angegebenen Daten entsprechend iNovitas' <1>Datenschutzerklärung</1> verarbeitet werden und erlaube ausdrücklich eine Kontaktaufnahme durch die Mitarbeiter der iNovitas AG",
+    "form_submit": "Absenden",
+    "message_text": "Wir werden in Kürze mit Ihnen in Kontakt treten und Ihnen die gewünschten Informationen zukommen lassen.",
+    "message_title": "Danke für Ihre Kontaktaufnahme!",
+    "title": "Kontakt"
+  },
+  "tooltip": {
+    "zoom_in": "Vergrössern",
+    "zoom_out": "Verkleinern",
+    "undo": "Letzten Punkt entfernen",
+    "delete": "Auswahl löschen"
   }
 }

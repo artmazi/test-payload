@@ -5,7 +5,7 @@ export const HomeSliderBlock: Block = {
   labels: { singular: 'Slider', plural: 'Slider' },
   // Thumbnail in the admin "Add Content" drawer
   imageURL: '/blocks/home-slider.webp',
-  imageAltText: 'Customer logos carousel and testimonials',
+  imageAltText: 'Customer logos carousel',
   fields: [
     {
       name: 'hideBlock',
@@ -16,8 +16,6 @@ export const HomeSliderBlock: Block = {
         description: 'If checked, this block will not be rendered on the frontend.',
       },
     },
-    { name: 'title', type: 'text' },
-    { name: 'description', type: 'richText', admin: { description: 'Bold text is highlighted.' } },
     {
       // One field for all logos: multi-select / bulk upload, drag to reorder; shown as a thumbnail grid (custom.scss)
       name: 'logos',
@@ -43,17 +41,5 @@ export const HomeSliderBlock: Block = {
       fields: [{ name: 'logo', type: 'upload', relationTo: 'media' }],
       hooks: { beforeChange: [() => []] },
     },
-    {
-      name: 'testimonials',
-      type: 'array',
-      admin: { components: { RowLabel: '/src/components/admin/ArrayRowLabel' } },
-      fields: [
-        { name: 'name', type: 'text' },
-        { name: 'description', type: 'text', label: 'Role' },
-        { name: 'text', type: 'textarea' },
-        { name: 'img', type: 'upload', relationTo: 'media', label: 'Photo' },
-      ],
-    },
-    { name: 'slidePerView', type: 'number', label: 'Testimonials per view (desktop)', defaultValue: 3, min: 1, max: 4 },
   ],
 }

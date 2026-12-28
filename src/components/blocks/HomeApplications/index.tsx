@@ -10,9 +10,8 @@ import React from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 
-import Button from '@/components/Button';
-
 import textLine from '@/assets/text-line.svg';
+import LinkButtons from '@/components/LinkButtons';
 import { bgImage } from '@/helpers/bgImage';
 import { linkHref } from '@/helpers/linkHref';
 
@@ -95,15 +94,16 @@ const HomeApplications = ({ data }: { data: any }) => {
 						</div>
 					</>
 				)}
+				{/* Swiper clips its overflow: pad it so the cards' hover glow fits, and cancel that space outside */}
 				{data.items && (
-					<div className="flex">
-						<Swiper {...swiperOptions} className="mySwiper">
+					<div className="flex -my-8 lg:-mx-6">
+						<Swiper {...swiperOptions} className="mySwiper !py-8 lg:!px-6">
 							{(data.items || []).map((i: any, _i: number) => (
 								<SwiperSlide key={_i} className="xs:p-4">
 									{/* Items store their URL under `link`; linkHref reads `url` */}
 									<Link
 										href={linkHref({ ...i, url: i.link }, locale)}
-										className="cursor-pointer gap-8 h-full flex flex-col relative rounded-md p-4 lg:p-8 w-full text-center justify-between border border-[#0000001A] ease-in duration-150 hover:shadow-[0px_0px_30px_0px_rgba(13,146,210,0.25)] [&>div>h3]:hover:!text-black overflow-hidden">
+										className="cursor-pointer gap-8 h-full flex flex-col relative rounded-md p-4 lg:p-8 w-full text-center justify-between border border-[#0000001A] ease-in duration-150 hover:shadow-[0px_0px_30px_0px_rgba(13,146,210,0.25)] hover:[&>div>h3]:!text-black overflow-hidden">
 										{i.leftText && (
 											<span className="absolute left-0 top-0 bg-sky text-white font-bold uppercase p-2">
 												<span {...payloadEditable(`content.${data.blockIndex}.items.${_i}.leftText`)}>{i.leftText}</span>
@@ -131,14 +131,14 @@ const HomeApplications = ({ data }: { data: any }) => {
 					</div>
 				)}
 				{data.items2 && (
-					<div className="flex">
-						<Swiper {...swiper2Options} className="mySwiper-2">
+					<div className="flex -my-8 lg:-mx-6">
+						<Swiper {...swiper2Options} className="mySwiper-2 !py-8 lg:!px-6">
 							{(data.items2 || []).map((i: any, _i: number) => (
 								<SwiperSlide key={_i} className="xs:p-4">
 									{/* Items store their URL under `link`; linkHref reads `url` */}
 									<Link
 										href={linkHref({ ...i, url: i.link }, locale)}
-										className="cursor-pointer gap-8 h-full flex flex-col relative rounded-md p-4 lg:p-8 w-full text-center justify-between border border-[#0000001A] ease-in duration-150 hover:shadow-[0px_0px_30px_0px_rgba(13,146,210,0.25)] [&>div>h3]:hover:!text-black overflow-hidden">
+										className="cursor-pointer gap-8 h-full flex flex-col relative rounded-md p-4 lg:p-8 w-full text-center justify-between border border-[#0000001A] ease-in duration-150 hover:shadow-[0px_0px_30px_0px_rgba(13,146,210,0.25)] hover:[&>div>h3]:!text-black overflow-hidden">
 										{i.leftText && (
 											<span className="absolute left-0 top-0 bg-sky text-white font-bold uppercase p-2">
 												<span {...payloadEditable(`content.${data.blockIndex}.items2.${_i}.leftText`)}>{i.leftText}</span>
@@ -174,23 +174,8 @@ const HomeApplications = ({ data }: { data: any }) => {
 						<div className="flex flex-1 flex-col gap-10 lg:max-w-[65%]">
 							<h2 className="text-h2 font-black" {...payloadEditable(`content.${data.blockIndex}.contentTitle`)}>{data.contentTitle}</h2>
 							<p className="text-b1" {...payloadEditable(`content.${data.blockIndex}.contentText`)}>{data.contentText}</p>
-							<div className="flex gap-4 mt-8">
-								{data.contentButton && (
-									<Button
-										className="w-fit"
-										color={data.button1Color ?? 'primary'}
-										onClick={() => window.open(data.contentButtonLink, '_blank')}>
-										<span {...payloadEditable(`content.${data.blockIndex}.contentButton`)}>{data.contentButton}</span>
-									</Button>
-								)}
-								{data.button2 && (
-									<Button
-										className="w-fit"
-										color="secondary"
-										onClick={() => window.open(data.button2Link, '_blank')}>
-										<span {...payloadEditable(`content.${data.blockIndex}.button2`)}>{data.button2}</span>
-									</Button>
-								)}
+							<div className="mt-8">
+								<LinkButtons buttons={data.buttons} path={`content.${data.blockIndex}.buttons`} />
 							</div>
 						</div>
 					</div>

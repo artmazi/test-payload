@@ -8,6 +8,7 @@ import { HomeNewsBlock } from '../blocks/HomeNewsBlock'
 import { ProductTextWithPictureBlock } from '../blocks/ProductTextWithPictureBlock'
 import { HomeFrameBlock } from '../blocks/HomeFrameBlock'
 import { HomeSliderBlock } from '../blocks/HomeSliderBlock'
+import { HomeTestimonialsBlock } from '../blocks/HomeTestimonialsBlock'
 import { ProductWysiwygBlock } from '../blocks/ProductWysiwygBlock'
 import { ProductFunctionsBlock } from '../blocks/ProductFunctionsBlock'
 import { ProductTextSliderBlock } from '../blocks/ProductTextSliderBlock'
@@ -62,6 +63,7 @@ export const contentField: Field = {
     ProductTextWithPictureBlock,
     HomeFrameBlock,
     HomeSliderBlock,
+    HomeTestimonialsBlock,
     ProductWysiwygBlock,
     ProductFunctionsBlock,
     ProductTextSliderBlock,

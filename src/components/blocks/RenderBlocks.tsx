@@ -11,6 +11,7 @@ import HomeUseCases from './HomeUseCases';
 import HomeHero from './HomeHero';
 import HomeProductVS from './HomeProductVS';
 import HomeSlider from './HomeSlider';
+import HomeTestimonials from './HomeTestimonials';
 import HomeFacts from './HomeFacts';
 import HomeInfo from './HomeInfo';
 import HomeNews from './HomeNews';
@@ -68,6 +69,8 @@ export const RenderBlocks = ({ blocks, pageId }: { blocks: any[], pageId?: strin
               return <HomeProductVS data={blockWithMeta} />
             case 'homeSlider':
               return <HomeSlider data={blockWithMeta} />
+            case 'homeTestimonials':
+              return <HomeTestimonials data={blockWithMeta} />
             case 'homeFacts':
               return <HomeFacts data={blockWithMeta} />
             case 'homeInfo':

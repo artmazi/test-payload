@@ -59,14 +59,15 @@ const HomeData = ({ data }: { data: any }) => {
 						<p className="text-b1 text-gray whitespace-pre-line" {...payloadEditable(`content.${data.blockIndex}.text`)}>{data.text}</p>
 					</div>
 				</div>
-				<div>
-					<Swiper {...swiperOptions} className="mySwiper">
+				{/* Swiper clips its overflow: pad it so the cards' hover glow fits, and cancel that space outside */}
+				<div className="-my-8 lg:-mx-6">
+					<Swiper {...swiperOptions} className="mySwiper !py-8 lg:!px-6">
 						{(data.items || []).map((i: any, _i: number) => (
 							<SwiperSlide key={_i} className="xs:p-4">
 								{/* Items store their URL under `link`; linkHref reads `url` */}
 								<Link
 									href={linkHref({ ...i, url: i.link }, locale)}
-									className="cursor-pointer min-h-[375px] lg:min-h-[470px] lg:gap-8 flex flex-col relative rounded-md p-4 lg:p-8 w-full text-center justify-between border border-[#0000001A] ease-in duration-150 hover:shadow-[0px_0px_30px_0px_rgba(13,146,210,0.25)] [&>h3]:hover:!text-black">
+									className="cursor-pointer min-h-[375px] lg:min-h-[470px] lg:gap-8 flex flex-col relative rounded-md p-4 lg:p-8 w-full text-center justify-between border border-[#0000001A] ease-in duration-150 hover:shadow-[0px_0px_30px_0px_rgba(13,146,210,0.25)] hover:[&>h3]:!text-black">
 									{ (i.icon?.url || (typeof i.icon === 'string' && (i.icon.startsWith('/') || i.icon.startsWith('http')) ? i.icon : null)) ? <Image src={(i.icon?.url || (typeof i.icon === 'string' && (i.icon.startsWith('/') || i.icon.startsWith('http')) ? i.icon : null))} alt="icon" className="max-h-[155px]"  width={800} height={600} /> : null }
 									<h3 className="md:text-h3 text-b1 font-black text-sky" {...payloadEditable(`content.${data.blockIndex}.items.${_i}.title`)}>{i.title || i.page?.title}</h3>
 									<p className="md:text-b2 text-b3 text-gray" {...payloadEditable(`content.${data.blockIndex}.items.${_i}.text`)}>{i.text}</p>

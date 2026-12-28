@@ -1,4 +1,5 @@
 import type { Block, Field } from 'payload'
+import { buttonsField } from '../fields/buttonsField'
 import { linkFields } from '../fields/linkFields'
 
 // Shared by both card rows. Existing items keep their keys (title, link) and open as URL links.
@@ -50,19 +51,31 @@ export const HomeApplicationsBlock: Block = {
     { name: 'contentText', type: 'textarea' },
     { name: 'contentBg', type: 'upload', relationTo: 'media' },
     {
-      type: 'row',
-      fields: [
-        { name: 'contentButton', type: 'text' },
-        { name: 'contentButtonLink', type: 'text' },
-        { name: 'button1Color', type: 'select', options: ['primary', 'secondary', 'orange'], defaultValue: 'primary' },
-      ],
+      ...buttonsField,
+      label: 'Content buttons',
+      hooks: {
+        afterRead: [
+          // Blocks saved before this array kept two fixed buttons (the hidden legacy fields below).
+          // Show them as rows; the next save stores them here and clears the legacy fields.
+          ({ value, siblingData }) => {
+            if (value?.length) return value
+            return [
+              { title: siblingData?.contentButton, url: siblingData?.contentButtonLink, style: 'primary' },
+              { title: siblingData?.button2, url: siblingData?.button2Link, style: 'secondary' },
+            ]
+              .filter((b) => b.title)
+              .map((b) => ({ ...b, type: 'custom' }))
+          },
+        ],
+      },
     },
-    {
-      type: 'row',
-      fields: [
-        { name: 'button2', type: 'text' },
-        { name: 'button2Link', type: 'text' },
-      ],
-    },
+    // Legacy fixed buttons: kept in the schema only because the database adapter drops unknown keys on read,
+    // which would hide them from the hook above. Cleared on save. shortcut: delete once every Applications block has been re-saved.
+    ...['contentButton', 'contentButtonLink', 'button2', 'button2Link'].map((name) => ({
+      name,
+      type: 'text' as const,
+      admin: { hidden: true },
+      hooks: { beforeChange: [() => null] },
+    })),
   ],
 }

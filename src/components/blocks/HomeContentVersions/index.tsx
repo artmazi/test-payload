@@ -26,17 +26,17 @@ const HomeContentVersions = ({ data }: { data: any }) => {
 							key={_i}
 							// Items store their URL under `link`; linkHref reads `url`
 							href={linkHref({ ...i, url: i.link }, locale)}
-							className="group w-full xs:p-4 lg:min-h-[400px] cursor-pointer transition-all ease-in duration-150 hover:shadow-[0px_0px_30px_0px_rgba(13,146,210,0.25)]">
-							<div className="flex flex-col relative rounded-md p-4 lg:p-10 h-full w-full bg-teal gap-8 justify-between">
+							className="group w-full xs:p-4 lg:min-h-[400px] cursor-pointer">
+							<div className="flex flex-col relative rounded-md p-4 lg:p-10 h-full w-full bg-teal group-hover:bg-sky transition-colors ease-in duration-150 gap-8 justify-between">
 								<div className="flex flex-col gap-4 justify-start items-start">
 									{i.icon?.url ? <Image src={i.icon.url} alt="" className="max-h-[74px] w-auto" width={74} height={74} /> : null}
-									<h1 className="text-h1 text-sky font-black relative inline-block" {...payloadEditable(`content.${data.blockIndex}.items.${_i}.title`)}>{i.title || i.page?.title}</h1>
+									<h1 className="text-h1 text-sky group-hover:text-white transition-colors ease-in duration-150 font-black relative inline-block" {...payloadEditable(`content.${data.blockIndex}.items.${_i}.title`)}>{i.title || i.page?.title}</h1>
 									<p className="text-sub text-white" {...payloadEditable(`content.${data.blockIndex}.items.${_i}.content`)}>{i.content}</p>
 								</div>
 								<Image
 									src={RightArrow2}
 									alt=""
-									className="flex w-[100px] text-left h-[48px] group-hover:ml-4 transition-all ease-in duration-150"
+									className="flex w-[100px] text-left h-[48px] group-hover:translate-x-4 transition-transform ease-in duration-150"
 								/>
 							</div>
 						</Link>

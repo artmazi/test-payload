@@ -14,24 +14,24 @@ const HomeInfo = ({ data }: { data: any }) => {
 	return (
 		<section
 			id="info"
-			style={{ 
+			style={{
 				backgroundColor: '#002F47',
-				...(bgUrl ? { backgroundImage: bgImage(bgUrl) } : {})
+				// Navy wash over the photo so its bright spots don't compete with the text
+				...(bgUrl ? { backgroundImage: `linear-gradient(rgba(0,47,71,0.75), rgba(0,47,71,0.75)), ${bgImage(bgUrl)}` } : {})
 			}}
-			className="bg-fixed bg-right bg-no-repeat bg-cover">
+			// Fixed backgrounds stutter or break on phones, so only desktop gets the parallax
+			className="lg:bg-fixed bg-right bg-no-repeat bg-cover">
 			{/* One-column mode is the product-page variant: same 1200px column as the blocks around it */}
 			<div className={clsx('container flex flex-col w-full gap-8 mx-auto py-16 md:px-16 xl:px-32 px-4 text-white', data.oneColumn ? 'max-w-[1200px]' : 'max-w-[1600px]')}>
-				<p className="text-h3 font-semibold" {...payloadEditable(`content.${data.blockIndex}.title`)}>{data.title}</p>
-				<div className={clsx('grid grid-cols-1 gap-x-8 gap-y-4', !data.oneColumn && 'md:grid-cols-2')} {...payloadEditable(`content.${data.blockIndex}.checklist`)}>
+				{data.title && <h2 className="text-h3 leading-normal font-semibold" {...payloadEditable(`content.${data.blockIndex}.title`)}>{data.title}</h2>}
+				<ul className={clsx('grid grid-cols-1 gap-x-8 gap-y-4', !data.oneColumn && 'md:grid-cols-2')} {...payloadEditable(`content.${data.blockIndex}.checklist`)}>
 					{(data.checklist || []).map((text: string, _i: number) => (
-						<div
-							className="flex items-start"
-							key={_i}>
-							{ (checkOrange?.url || checkOrange) ? <Image src={checkOrange?.url || checkOrange} alt="Check" className="h-[24px] pr-2 w-auto flex-shrink-0"  width={24} height={24} /> : null }
-							<div>{text}</div>
-						</div>
+						<li className="flex items-start gap-2" key={_i}>
+							<Image src={checkOrange} alt="" className="h-6 w-6 shrink-0" width={24} height={24} />
+							<span>{text}</span>
+						</li>
 					))}
-				</div>
+				</ul>
 			</div>
 		</section>
 	);

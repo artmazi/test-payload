@@ -368,9 +368,24 @@ export interface Page {
             contentTitle?: string | null;
             contentText?: string | null;
             contentBg?: (string | null) | Media;
+            buttons?:
+              | {
+                  type?: ('page' | 'custom') | null;
+                  page?: (string | null) | Page;
+                  /**
+                   * Site path without locale (e.g. /verwaltungen/platform) or a full URL.
+                   */
+                  url?: string | null;
+                  /**
+                   * Leave empty to use the page title.
+                   */
+                  title?: string | null;
+                  style: 'primary' | 'secondary';
+                  id?: string | null;
+                }[]
+              | null;
             contentButton?: string | null;
             contentButtonLink?: string | null;
-            button1Color?: ('primary' | 'secondary' | 'orange') | null;
             button2?: string | null;
             button2Link?: string | null;
             id?: string | null;
@@ -477,25 +492,6 @@ export interface Page {
              * If checked, this block will not be rendered on the frontend.
              */
             hideBlock?: boolean | null;
-            title?: string | null;
-            /**
-             * Bold text is highlighted.
-             */
-            description?: {
-              root: {
-                type: string;
-                children: {
-                  type: any;
-                  version: number;
-                  [k: string]: unknown;
-                }[];
-                direction: ('ltr' | 'rtl') | null;
-                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-                indent: number;
-                version: number;
-              };
-              [k: string]: unknown;
-            } | null;
             logos?: (string | Media)[] | null;
             sliderItems?:
               | {
@@ -503,6 +499,15 @@ export interface Page {
                   id?: string | null;
                 }[]
               | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'homeSlider';
+          }
+        | {
+            /**
+             * If checked, this block will not be rendered on the frontend.
+             */
+            hideBlock?: boolean | null;
             testimonials?:
               | {
                   name?: string | null;
@@ -515,7 +520,7 @@ export interface Page {
             slidePerView?: number | null;
             id?: string | null;
             blockName?: string | null;
-            blockType: 'homeSlider';
+            blockType: 'homeTestimonials';
           }
         | {
             /**
@@ -1359,9 +1364,24 @@ export interface Template {
             contentTitle?: string | null;
             contentText?: string | null;
             contentBg?: (string | null) | Media;
+            buttons?:
+              | {
+                  type?: ('page' | 'custom') | null;
+                  page?: (string | null) | Page;
+                  /**
+                   * Site path without locale (e.g. /verwaltungen/platform) or a full URL.
+                   */
+                  url?: string | null;
+                  /**
+                   * Leave empty to use the page title.
+                   */
+                  title?: string | null;
+                  style: 'primary' | 'secondary';
+                  id?: string | null;
+                }[]
+              | null;
             contentButton?: string | null;
             contentButtonLink?: string | null;
-            button1Color?: ('primary' | 'secondary' | 'orange') | null;
             button2?: string | null;
             button2Link?: string | null;
             id?: string | null;
@@ -1468,25 +1488,6 @@ export interface Template {
              * If checked, this block will not be rendered on the frontend.
              */
             hideBlock?: boolean | null;
-            title?: string | null;
-            /**
-             * Bold text is highlighted.
-             */
-            description?: {
-              root: {
-                type: string;
-                children: {
-                  type: any;
-                  version: number;
-                  [k: string]: unknown;
-                }[];
-                direction: ('ltr' | 'rtl') | null;
-                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-                indent: number;
-                version: number;
-              };
-              [k: string]: unknown;
-            } | null;
             logos?: (string | Media)[] | null;
             sliderItems?:
               | {
@@ -1494,6 +1495,15 @@ export interface Template {
                   id?: string | null;
                 }[]
               | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'homeSlider';
+          }
+        | {
+            /**
+             * If checked, this block will not be rendered on the frontend.
+             */
+            hideBlock?: boolean | null;
             testimonials?:
               | {
                   name?: string | null;
@@ -1506,7 +1516,7 @@ export interface Template {
             slidePerView?: number | null;
             id?: string | null;
             blockName?: string | null;
-            blockType: 'homeSlider';
+            blockType: 'homeTestimonials';
           }
         | {
             /**
@@ -2467,9 +2477,18 @@ export interface TemplatesSelect<T extends boolean = true> {
               contentTitle?: T;
               contentText?: T;
               contentBg?: T;
+              buttons?:
+                | T
+                | {
+                    type?: T;
+                    page?: T;
+                    url?: T;
+                    title?: T;
+                    style?: T;
+                    id?: T;
+                  };
               contentButton?: T;
               contentButtonLink?: T;
-              button1Color?: T;
               button2?: T;
               button2Link?: T;
               id?: T;
@@ -2524,8 +2543,6 @@ export interface TemplatesSelect<T extends boolean = true> {
           | T
           | {
               hideBlock?: T;
-              title?: T;
-              description?: T;
               logos?: T;
               sliderItems?:
                 | T
@@ -2533,6 +2550,13 @@ export interface TemplatesSelect<T extends boolean = true> {
                     logo?: T;
                     id?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        homeTestimonials?:
+          | T
+          | {
+              hideBlock?: T;
               testimonials?:
                 | T
                 | {
@@ -3057,9 +3081,18 @@ export interface PagesSelect<T extends boolean = true> {
               contentTitle?: T;
               contentText?: T;
               contentBg?: T;
+              buttons?:
+                | T
+                | {
+                    type?: T;
+                    page?: T;
+                    url?: T;
+                    title?: T;
+                    style?: T;
+                    id?: T;
+                  };
               contentButton?: T;
               contentButtonLink?: T;
-              button1Color?: T;
               button2?: T;
               button2Link?: T;
               id?: T;
@@ -3114,8 +3147,6 @@ export interface PagesSelect<T extends boolean = true> {
           | T
           | {
               hideBlock?: T;
-              title?: T;
-              description?: T;
               logos?: T;
               sliderItems?:
                 | T
@@ -3123,6 +3154,13 @@ export interface PagesSelect<T extends boolean = true> {
                     logo?: T;
                     id?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        homeTestimonials?:
+          | T
+          | {
+              hideBlock?: T;
               testimonials?:
                 | T
                 | {
